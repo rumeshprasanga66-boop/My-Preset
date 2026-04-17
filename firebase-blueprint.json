@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Information about the registered user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth unique ID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "customer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "posts": {
+      "title": "Blog Post",
+      "description": "Article or update shared on the platform.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "content": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "published": { "type": "boolean" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "content", "authorId"]
+    },
+    "products": {
+      "title": "Product",
+      "description": "Item available for purchase.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "currency": { "type": "string" },
+        "image": { "type": "string" },
+        "category": { "type": "string" },
+        "stock": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" }
+      },
+      "required": ["name", "price", "image"]
+    },
+    "orders": {
+      "title": "Order",
+      "description": "Purchase record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "paid", "shipped", "cancelled"] },
+        "stripeSessionId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "total", "status"]
+    },
+    "reviews": {
+       "title": "Product Review",
+       "description": "User review for a specific product.",
+       "type": "object",
+       "properties": {
+         "id": { "type": "string" },
+         "productId": { "type": "string" },
+         "userId": { "type": "string" },
+         "userName": { "type": "string" },
+         "rating": { "type": "number" },
+         "comment": { "type": "string" },
+         "createdAt": { "type": "string", "format": "date-time" }
+       },
+       "required": ["productId", "userId", "rating", "comment"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "Store individual user profiles."
+    },
+    "/posts/{postId}": {
+      "schema": "posts",
+      "description": "Blog content collection."
+    },
+    "/products/{productId}": {
+      "schema": "products",
+      "description": "Catalog of items for sale."
+    },
+    "/orders/{orderId}": {
+      "schema": "orders",
+      "description": "Purchase records for customers."
+    },
+    "/reviews/{reviewId}": {
+      "schema": "reviews",
+      "description": "Product reviews and ratings."
+    }
+  }
+}

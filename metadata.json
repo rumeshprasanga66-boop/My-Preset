@@ -1,0 +1,6 @@
+{
+  "name": "Lumina",
+  "description": "A premium full-stack marketplace and blog platform with user management, Stripe payments, and an admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
